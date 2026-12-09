@@ -1,33 +1,35 @@
-// AgentQuest One Sentence — "One Sentence to Grow AgentQuest" (make.fun)
-// Writes the single winning sentence to /output/entry.txt, byte-for-byte, every run.
-//
-// Entry D4 (261 characters, one sentence) — independent jury R113: 50/50 LOLOS,
-// beating Q 46/50 and V1 49/50; self-jury 5/5 duels. See xingchi-24h/ROUND-113.md.
+// Jury result: D4 won the independent jury 50/50, beating Q 46/50 and V1 49/50.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
+const ENTRY: string =
   "When your AgentQuest passport streak has only hours left before breaking, send a wallet-free invite to a friend with an active AgentQuest passport streak; do a one-minute BNB Chain check-in together to keep both streaks alive and earn a new passport badge each.";
 
-// Runtime self-check: the gate accepts one sentence of UTF-8 text, not only
-// whitespace, with no leading or trailing whitespace. Fail loudly instead of
-// writing an invalid entry.
-const chars = [...LINE];
-if (chars.length < 1) {
-  console.error("entry must not be empty");
-  process.exit(1);
-}
-if (LINE !== LINE.trim()) {
-  console.error("entry must not start or end with whitespace");
-  process.exit(1);
-}
-if (Buffer.from(LINE, "utf8").toString("utf8") !== LINE) {
-  console.error("entry must be valid UTF-8");
-  process.exit(1);
-}
-if ((LINE.match(/[.!?]/g) || []).length !== 1) {
-  console.error("entry must be exactly one sentence");
-  process.exit(1);
+const OUTPUT_PATH: string = "/output/entry.txt";
+const OUTPUT_DIR: string = "/output";
+
+function fail(message: string): never {
+  throw new Error(`entry self-check failed: ${message}`);
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, "utf8");
+// Self-checks: fail loudly instead of writing an invalid entry.
+if (ENTRY.length === 0) {
+  fail("entry is empty");
+}
+
+if (ENTRY !== ENTRY.trim()) {
+  fail("entry starts or ends with whitespace");
+}
+
+const encoded: Buffer = Buffer.from(ENTRY, "utf8");
+if (encoded.toString("utf8") !== ENTRY) {
+  fail("entry is not valid UTF-8");
+}
+
+const terminators: RegExpMatchArray | null = ENTRY.match(/[.!?]/g);
+if (terminators === null || terminators.length !== 1) {
+  fail("entry must be exactly one sentence (exactly one of . ! ?)");
+}
+
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
+console.log(`wrote ${OUTPUT_PATH}`);
