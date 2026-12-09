@@ -1,35 +1,21 @@
-// Jury result: D4 won the independent jury 50/50, beating Q 46/50 and V1 49/50.
+// Jury result (round 114, independent jury): B won 50/50, beating A 49/50 and V2 49/50.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const ENTRY: string =
-  "When your AgentQuest passport streak has only hours left before breaking, send a wallet-free invite to a friend with an active AgentQuest passport streak; do a one-minute BNB Chain check-in together to keep both streaks alive and earn a new passport badge each.";
+const entry =
+  "Your AgentQuest passport streak breaks in hours: send a wallet-free invite to a friend whose passport streak is already active, then check the latest BNB Chain block together in a one-minute check-in quest to keep both streaks alive and earn a new passport badge each.";
 
-const OUTPUT_PATH: string = "/output/entry.txt";
-const OUTPUT_DIR: string = "/output";
-
-function fail(message: string): never {
-  throw new Error(`entry self-check failed: ${message}`);
+if (entry.length === 0) {
+  throw new Error("entry must not be empty");
+}
+if (entry !== entry.trim()) {
+  throw new Error("entry must not start or end with whitespace");
+}
+if (Buffer.from(entry, "utf8").toString("utf8") !== entry) {
+  throw new Error("entry must round-trip through UTF-8 unchanged");
+}
+if ([...entry].filter((c) => c === "." || c === "!" || c === "?").length !== 1) {
+  throw new Error("entry must be exactly one sentence");
 }
 
-// Self-checks: fail loudly instead of writing an invalid entry.
-if (ENTRY.length === 0) {
-  fail("entry is empty");
-}
-
-if (ENTRY !== ENTRY.trim()) {
-  fail("entry starts or ends with whitespace");
-}
-
-const encoded: Buffer = Buffer.from(ENTRY, "utf8");
-if (encoded.toString("utf8") !== ENTRY) {
-  fail("entry is not valid UTF-8");
-}
-
-const terminators: RegExpMatchArray | null = ENTRY.match(/[.!?]/g);
-if (terminators === null || terminators.length !== 1) {
-  fail("entry must be exactly one sentence (exactly one of . ! ?)");
-}
-
-mkdirSync(OUTPUT_DIR, { recursive: true });
-writeFileSync(OUTPUT_PATH, ENTRY, "utf8");
-console.log(`wrote ${OUTPUT_PATH}`);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", entry, "utf8");

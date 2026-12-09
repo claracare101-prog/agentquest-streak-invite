@@ -6,9 +6,9 @@
 
 One sentence to grow AgentQuest:
 
-> When your AgentQuest passport streak has only hours left before breaking, send a wallet-free invite to a friend with an active AgentQuest passport streak; do a one-minute BNB Chain check-in together to keep both streaks alive and earn a new passport badge each.
+> Your AgentQuest passport streak breaks in hours: send a wallet-free invite to a friend whose passport streak is already active, then check the latest BNB Chain block together in a one-minute check-in quest to keep both streaks alive and earn a new passport badge each.
 
-It turns a streak about to break into a shared rescue: invite a friend who already has an active passport streak, check in together for one minute on BNB Chain, and keep both streaks alive while each earning a new passport badge — no wallet needed to send the invite.
+The entry turns a breaking passport streak into a shared habit: invite a friend for free (no wallet needed), then do a one-minute check-in quest together — checking the latest BNB Chain block — so both streaks stay alive and each of you earns a new passport badge.
 
 ## Run
 
@@ -16,4 +16,4 @@ It turns a streak about to break into a shared rescue: invite a friend who alrea
 node main.ts
 ```
 
-This writes the entry sentence to `/output/entry.txt`, byte-for-byte, every run. The script self-checks the entry first (non-empty, no leading or trailing whitespace, valid UTF-8, exactly one sentence) and fails loudly instead of writing an invalid entry.
+This writes the sentence byte-for-byte to `/output/entry.txt`. The script self-checks before writing: the text must be non-empty, must not start or end with whitespace, must round-trip through UTF-8 unchanged, and must be exactly one sentence.
